@@ -71,4 +71,4 @@ O repositório contém `src/main.cpp` e este README. Para compilar com PlatformI
 
 ---
 
-Desenvolvido para o TCC (Trabalho de Conclusão de Curso de Eletrônica).
+Desenvolvido para o TCC (Trabalho de Conclusão do Curso de Eletrônica).
