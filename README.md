@@ -22,6 +22,8 @@ O firmware lê três balanças com células de carga HX711, acompanha horários 
 
 O projeto usa o framework Arduino para ESP32 e pode ser compilado pelo **PlatformIO** ou pela **Arduino IDE**. Em qualquer uma das opções, instale as dependências antes de compilar.
 
+O site de monitoramento do AutoDose está em um repositório separado: [Site-AutoDose](https://github.com/Juan-Foltran/Site-AutoDose).
+
 ## 🛠️ Dependências
 
 ### Bibliotecas externas
