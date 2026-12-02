@@ -1,14 +1,28 @@
-# AutoDose
+# 💊 AutoDose
 
-Projeto de **Trabalho de Conclusão de Curso (TCC)** para automatizar o controle e a conferência de doses de medicamentos com ESP32.
+> Projeto de **Trabalho de Conclusão de Curso (TCC)** para automatizar o controle e a conferência de doses de medicamentos com ESP32.
 
-## Sobre o projeto
+![ESP32](https://img.shields.io/badge/ESP32-Microcontrolador-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
+![Arduino](https://img.shields.io/badge/Framework-Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white)
+![PlatformIO](https://img.shields.io/badge/Build-PlatformIO-F5822A?style=for-the-badge&logo=platformio&logoColor=white)
+
+## 📚 Sumário
+
+- [Sobre o projeto](#-sobre-o-projeto)
+- [Dependências](#-dependências)
+- [Executar com PlatformIO](#-como-executar-com-platformio)
+- [Executar com Arduino IDE](#-como-executar-com-arduino-ide)
+- [Configuração e credenciais](#-configuração-e-credenciais)
+- [Arquivos necessários](#-arquivos-necessários)
+- [Referências](#-referências)
+
+## 📌 Sobre o projeto
 
 O firmware lê três balanças com células de carga HX711, acompanha horários e quantidades programadas e usa LEDs e buzzer para indicar lembretes e situações que exigem atenção. O ESP32 oferece uma interface web para configurar o dispositivo, e o RTC mantém o controle de horário. Há também integrações opcionais com Telegram e uma API.
 
 O projeto usa o framework Arduino para ESP32 e pode ser compilado pelo **PlatformIO** ou pela **Arduino IDE**. Em qualquer uma das opções, instale as dependências antes de compilar.
 
-## Dependências
+## 🛠️ Dependências
 
 ### Bibliotecas externas
 
@@ -22,7 +36,7 @@ Instale também o pacote **esp32 da Espressif Systems**. Ele fornece o framework
 
 As bibliotecas padrão de C/C++, como `deque`, também não precisam de instalação manual.
 
-## Como executar com PlatformIO
+## 🚀 Como executar com PlatformIO
 
 1. Instale o Visual Studio Code e a extensão **PlatformIO IDE**.
 2. Abra a pasta do projeto no VS Code. O firmware deve estar em `src/main.cpp`.
@@ -44,7 +58,7 @@ As bibliotecas padrão de C/C++, como `deque`, também não precisam de instala�
 5. Selecione **PlatformIO: Build** para compilar e **PlatformIO: Upload** para gravar o firmware.
 6. Para usar a interface web, coloque os arquivos `setup.html`, `balance.html` e `style.css` em uma pasta `data` na raiz do projeto. Em seguida, execute **PlatformIO: Build Filesystem Image** e **PlatformIO: Upload Filesystem Image**. A imagem LittleFS é separada do firmware e precisa ser enviada novamente quando os arquivos web forem alterados.
 
-## Como executar com Arduino IDE
+## 🧰 Como executar com Arduino IDE
 
 1. Instale a Arduino IDE e adicione o suporte da Espressif ao ESP32:
    - Abra **Arquivo > Preferências** e adicione `https://espressif.github.io/arduino-esp32/package_esp32_index.json` em **URLs adicionais para Gerenciadores de Placas**.
@@ -55,15 +69,15 @@ As bibliotecas padrão de C/C++, como `deque`, também não precisam de instala�
 5. Use **Verificar** para compilar e **Carregar** para gravar o firmware.
 6. A interface web também depende dos arquivos LittleFS `setup.html`, `balance.html` e `style.css`. O botão **Carregar** grava apenas o firmware; envie os arquivos da pasta `data` separadamente usando uma ferramenta de upload LittleFS compatível com o pacote ESP32 instalado. Sem esses arquivos no LittleFS, as páginas web não estarão disponíveis.
 
-## Configuração e credenciais
+## 🔐 Configuração e credenciais
 
 Antes de usar integrações externas, configure a rede e os serviços conforme sua instalação. Substitua `ALTERE_ESSA_SENHA`, `SEU_TOKEN_TELEGRAM` e `https://sua-api.example.com` pelos valores apropriados. Não publique senhas, tokens ou outros dados de acesso.
 
-## Arquivos necessários
+## 📁 Arquivos necessários
 
 O repositório contém `src/main.cpp` e este README. Para compilar com PlatformIO, crie o `platformio.ini` indicado acima. Para disponibilizar a interface web, também são necessários os arquivos `setup.html`, `balance.html` e `style.css` na pasta `data` e o envio deles ao LittleFS do ESP32.
 
-## Referências
+## 🔗 Referências
 
 - [Instalação do Arduino-ESP32 pela Arduino IDE](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
 - [Instalação de bibliotecas na Arduino IDE](https://support.arduino.cc/hc/en-us/articles/5145457742236-Install-libraries-in-the-Arduino-IDE)
@@ -71,4 +85,4 @@ O repositório contém `src/main.cpp` e este README. Para compilar com PlatformI
 
 ---
 
-Desenvolvido para o TCC (Trabalho de Conclusão do Curso de Eletrônica).
+<p align="center">Desenvolvido para o <strong>TCC de Eletrônica</strong>.</p>
