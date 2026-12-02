@@ -1,0 +1,526 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background-color: #f4f4f4;
+  overflow-x: hidden;
+}
+
+html {
+  font-size: 16px;
+}
+
+body.has-popup {
+  overflow: hidden;
+}
+
+#title {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+#title h1 {
+  text-align: center;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+#connection {
+  padding: 10rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+form {
+  background-color: white;
+
+  width: min(400px, 100%);
+  padding: 2rem;
+
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  padding: 12px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  font-size: 1rem;
+  width: 100%;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0078ff;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 44px;
+}
+
+.password-field button {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+
+  margin-top: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: transparent;
+  color: #555;
+  border-radius: 50%;
+}
+
+.password-field button:hover {
+  background-color: #f0f0f0;
+  color: #0078ff;
+}
+
+.password-field svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+#eye-closed {
+  display: none;
+}
+
+#toggle-password.is-visible #eye-open {
+  display: none;
+}
+
+#toggle-password.is-visible #eye-closed {
+  display: block;
+}
+
+button {
+  margin-top: 10px;
+
+  padding: 12px;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: #0078ff;
+  color: white;
+
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background-color: #005fcc;
+}
+
+#balance-page {
+  padding: 4rem 1rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+#balance-form {
+  width: min(1100px, 100%);
+  max-width: 1100px;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: 1.5rem;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+#balance-form .balance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.modo-panel {
+  padding: 1rem;
+  background-color: white;
+  border: 1px solid #d9e8ff;
+  border-radius: 8px;
+}
+
+.modo-panel.is-manual {
+  background-color: #fff8e6;
+  border-color: #e7bc52;
+}
+
+.modo-panel button {
+  margin-top: 0;
+}
+
+.modo-panel p {
+  margin-top: 0.75rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+#balance-form .balance-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+#balance-form .card-label {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #222;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+#balance-form .balance-card label {
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+#balance-form .balance-card input {
+  width: 100%;
+}
+
+#balance-form .slot-selection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+#balance-form .slot-selection input {
+  width: auto;
+}
+
+#balance-form .slot-selection[hidden] {
+  display: none;
+}
+
+#balance-form .slot-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border: 0;
+}
+
+#balance-form .slot-fields:disabled {
+  opacity: 0.6;
+}
+
+#balance-form .slot-horario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+#balance-form .slot-horario label {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+#balance-form .slot-horario-display {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9e8ff;
+  border-radius: 8px;
+  background-color: #f3f8ff;
+  color: #0d5ec9;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+#balance-form .horarios-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#balance-form .horario-linha {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#balance-form .horario-campo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  flex: 1 1 110px;
+  min-width: 0;
+}
+
+#balance-form .horario-linha input {
+  flex: 1;
+  min-width: 0;
+}
+
+#balance-form .horario-linha button,
+#balance-form .adicionar-horario {
+  margin-top: 0;
+  background-color: #eef6ff;
+  color: #0e5bb6;
+  font-size: 0.9rem;
+}
+
+#balance-form .horario-linha button:hover,
+#balance-form .adicionar-horario:hover {
+  background-color: #dcebff;
+}
+
+#balance-form .adicionar-horario:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Botao de tara individual, dentro de cada card de slot */
+#balance-form .balance-card .tare-button {
+  margin-top: auto;
+  padding-top: 12px;
+  width: 100%;
+  background-color: #eef6ff;
+  color: #0e5bb6;
+  font-size: 0.9rem;
+}
+
+#balance-form .balance-card .tare-button:hover {
+  background-color: #dcebff;
+}
+
+.balance-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+#save-balance {
+  width: min(260px, 100%);
+}
+
+button:disabled {
+  background-color: #8abdf4;
+  cursor: wait;
+}
+
+.feedback {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  background-color: white;
+  border-left: 5px solid #0078ff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.feedback.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feedback strong {
+  color: #222;
+  font-size: 1rem;
+}
+
+.feedback span {
+  color: #555;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.feedback.success {
+  border-left-color: #1a9f58;
+}
+
+.feedback.error {
+  border-left-color: #d93939;
+}
+
+.feedback.info {
+  border-left-color: #0078ff;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  padding: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.popup[hidden] {
+  display: none;
+}
+
+.popup__content {
+  width: min(360px, 100%);
+  padding: 28px 24px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  text-align: center;
+}
+
+.popup__icon {
+  width: 56px;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #e9f8ef;
+  color: #1a9f58;
+  border-radius: 50%;
+}
+
+.popup__icon svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+
+.popup h2 {
+  color: #222;
+  font-size: 1.35rem;
+}
+
+.popup p {
+  color: #555;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.popup button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  #title {
+    margin-top: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  #connection {
+    padding: 3rem 1rem;
+  }
+
+  form {
+    width: min(100%, 420px);
+    padding: 1.25rem;
+  }
+
+  input {
+    font-size: 16px;
+  }
+
+  #balance-page {
+    padding: 2rem 1rem 1rem;
+  }
+
+  #balance-form .balance-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  #balance-form .balance-card {
+    padding: 1.1rem;
+  }
+
+  #save-balance {
+    width: 100%;
+  }
+
+  .feedback {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: 12px;
+  }
+
+  .popup {
+    padding: 16px;
+  }
+
+  .popup__content {
+    width: min(100%, 360px);
+    padding: 22px 18px 18px;
+  }
+
+  .popup button {
+    width: 100%;
+  }
+}

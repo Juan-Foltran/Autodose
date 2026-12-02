@@ -1,8 +1,9 @@
-# Mantém no repositório apenas o README e o firmware principal.
+# Mantém no repositório o README, o firmware principal e os arquivos web.
 /*
 !/.gitignore
 !/README.md
 !/src/
+!/data/
 
 /src/*
 !/src/main.cpp

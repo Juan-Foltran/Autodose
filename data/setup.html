@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Setup</title>
+  </head>
+  <body>
+    <header>
+      <div id="title">
+        <h1>Conecte sua AutoDose</h1>
+      </div>
+    </header>
+    <div id="connection">
+      <form action="/save" method="post" id="wifi-form">
+        <label for="ssid">Nome da rede</label>
+        <input
+          type="text"
+          name="ssid"
+          id="ssid"
+          placeholder="Digite o nome da rede"
+          required
+        />
+
+        <label for="password">Senha</label>
+        <div class="password-field">
+          <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Digite a senha da rede"
+            required
+          />
+          <button type="button" id="toggle-password" aria-label="Mostrar senha">
+            <svg
+              id="eye-open"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 5c5.2 0 8.5 4.5 9.5 6.1a1.7 1.7 0 0 1 0 1.8C20.5 14.5 17.2 19 12 19s-8.5-4.5-9.5-6.1a1.7 1.7 0 0 1 0-1.8C3.5 9.5 6.8 5 12 5Zm0 2c-4.1 0-6.8 3.6-7.8 5 1 1.4 3.7 5 7.8 5s6.8-3.6 7.8-5C18.8 10.6 16.1 7 12 7Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
+              />
+            </svg>
+            <svg
+              id="eye-closed"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.7 2.3 21.7 20.3l-1.4 1.4-3.2-3.2A10.4 10.4 0 0 1 12 20c-5.2 0-8.5-4.5-9.5-6.1a1.7 1.7 0 0 1 0-1.8 17 17 0 0 1 4-4.3L2.3 3.7l1.4-1.4Zm4.3 7a15.1 15.1 0 0 0-3.8 3.7c1 1.4 3.7 5 7.8 5 1.3 0 2.5-.4 3.5-.9l-2.1-2.1A3 3 0 0 1 9 10.6L8 9.3ZM12 4c5.2 0 8.5 4.5 9.5 6.1a1.7 1.7 0 0 1 0 1.8 14.7 14.7 0 0 1-2.3 2.9l-1.4-1.4c.8-.7 1.5-1.6 2-2.4-1-1.4-3.7-5-7.8-5-.9 0-1.8.2-2.6.5L7.9 5A9.7 9.7 0 0 1 12 4Z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <label for="chatid">Telegram Chat ID</label>
+        <input
+          type="text"
+          name="chatid"
+          id="chatid"
+          placeholder="Ex: 123456789"
+          required
+        />
+        <button type="submit" id="connect-button">Conectar</button>
+      </form>
+    </div>
+    <div id="feedback" class="feedback" role="status" aria-live="polite">
+      <strong id="feedback-title"></strong>
+      <span id="feedback-message"></span>
+    </div>
+    <div
+      id="success-popup"
+      class="popup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-popup-title"
+      aria-describedby="success-popup-message"
+      hidden
+    >
+      <div class="popup__content">
+        <div class="popup__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+              d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4-9.9 9.9Z"
+            />
+          </svg>
+        </div>
+        <h2 id="success-popup-title">Rede conectada</h2>
+        <p id="success-popup-message">
+          A AutoDose entrou na rede com sucesso e salvou esta configuracao.
+        </p>
+        <button type="button" id="close-success-popup">OK</button>
+      </div>
+    </div>
+    <script>
+      const wifiForm = document.getElementById("wifi-form");
+      const passwordInput = document.getElementById("password");
+      const togglePassword = document.getElementById("toggle-password");
+      const connectButton = document.getElementById("connect-button");
+      const feedback = document.getElementById("feedback");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackMessage = document.getElementById("feedback-message");
+      const successPopup = document.getElementById("success-popup");
+      const closeSuccessPopup = document.getElementById("close-success-popup");
+      let feedbackTimer;
+
+      const showFeedback = (type, title, message, keepVisible = false) => {
+        clearTimeout(feedbackTimer);
+        feedback.className = `feedback is-visible ${type}`;
+        feedbackTitle.textContent = title;
+        feedbackMessage.textContent = message;
+
+        if (!keepVisible) {
+          feedbackTimer = setTimeout(() => {
+            feedback.classList.remove("is-visible");
+          }, 6000);
+        }
+      };
+
+      const showSuccessPopup = (ipAddress = "") => {
+        const ipText = ipAddress ? ipAddress : "seu IP";
+        const message = `Acesse o IP: '${ipText}' para configurar sua autodose. Anote o IP para não esquecer.`;
+
+        const popupMessage = document.getElementById("success-popup-message");
+        popupMessage.textContent = message;
+
+        successPopup.hidden = false;
+        document.body.classList.add("has-popup");
+        closeSuccessPopup.focus();
+      };
+
+      const hideSuccessPopup = () => {
+        successPopup.hidden = true;
+        document.body.classList.remove("has-popup");
+        connectButton.focus();
+      };
+
+      togglePassword.addEventListener("click", () => {
+        const isPasswordHidden = passwordInput.type === "password";
+
+        passwordInput.type = isPasswordHidden ? "text" : "password";
+        togglePassword.classList.toggle("is-visible", isPasswordHidden);
+        togglePassword.setAttribute(
+          "aria-label",
+          isPasswordHidden ? "Ocultar senha" : "Mostrar senha",
+        );
+      });
+
+      wifiForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        connectButton.disabled = true;
+        connectButton.textContent = "Conectando...";
+        showFeedback(
+          "info",
+          "Testando conexão",
+          "Aguarde enquanto a AutoDose tenta entrar na rede.",
+          true,
+        );
+
+        try {
+          const response = await fetch(wifiForm.action, {
+            method: "POST",
+            body: new FormData(wifiForm),
+          });
+
+          const rawMessage = await response.text();
+          const lines = rawMessage
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean);
+          const status = lines[0] || "";
+          const ipAddress = lines[1] || "";
+
+          if (response.ok && status === "ok") {
+            showFeedback(
+              "success",
+              "Rede salva",
+              "A AutoDose conectou com sucesso e salvou esta rede.",
+            );
+            showSuccessPopup(ipAddress);
+            return;
+          }
+
+          showFeedback(
+            "error",
+            "Nao foi possivel conectar",
+            rawMessage || "Confira o nome da rede e a senha.",
+          );
+        } catch (error) {
+          showFeedback(
+            "info",
+            "Voltando ao setup",
+            "Se a rede AutoDose reaparecer, conecte nela de novo e abra a tela de configuracao.",
+          );
+        } finally {
+          connectButton.disabled = false;
+          connectButton.textContent = "Conectar";
+        }
+      });
+
+      closeSuccessPopup.addEventListener("click", hideSuccessPopup);
+
+      successPopup.addEventListener("click", (event) => {
+        if (event.target === successPopup) {
+          hideSuccessPopup();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !successPopup.hidden) {
+          hideSuccessPopup();
+        }
+      });
+    </script>
+  </body>
+</html>

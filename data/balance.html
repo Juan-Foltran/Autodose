@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>AutoDose - Slots</title>
+  </head>
+  <body>
+    <header>
+      <div id="title">
+        <h1>Controle dos Slots</h1>
+      </div>
+    </header>
+
+    <main id="balance-page">
+      <form id="balance-form" action="/saveHorarios" method="post">
+        <div id="modo-panel" class="modo-panel">
+          <button type="button" id="modo-manual" disabled>
+            Ativar modo de devolução/retirada
+          </button>
+          <p id="modo-status" role="status" aria-live="polite">Consultando modo de funcionamento...</p>
+        </div>
+        <p id="slot-instructions">Selecione os slots que você quer configurar. Pelo menos um deve estar ativo.</p>
+        <div class="balance-grid">
+          <div class="balance-card">
+            <div class="card-label">Slot 1</div>
+
+            <label class="slot-selection">
+              <input type="checkbox" name="configurarSlot1" value="1" class="slot-checkbox" />
+              Configurar Slot 1
+            </label>
+            <label class="slot-selection slot-deactivation" hidden>
+              <input type="checkbox" name="desativarSlot1" value="1" class="slot-deactivate" disabled />
+              Desativar Slot 1
+            </label>
+            <fieldset class="slot-fields" aria-label="Configuração do Slot 1" disabled>
+              <label for="nomeComprimido1">Nome do comprimido</label>
+              <input
+                type="text"
+                id="nomeComprimido1"
+                name="nomeComprimido1"
+                maxlength="40"
+                placeholder="Ex: Dipirona"
+                required
+              />
+
+              <label for="balanca1">Quantidade de comprimidos para calibração</label>
+              <input
+                type="number"
+                id="balanca1"
+                name="balanca1"
+                min="1"
+                value="0"
+                required
+              />
+
+              <label for="slotHorario1">Horários do slot (até 6)</label>
+              <div class="horarios-lista" data-slot="1">
+                <div class="horario-linha">
+                  <div class="horario-campo">
+                    <input type="time" id="slotHorario1" name="slotHorario1" required />
+                  </div>
+                  <div class="horario-campo">
+                    <label for="slotDose1">Dose (comprimidos)</label>
+                    <input type="number" id="slotDose1" name="slotDose1" min="1" max="2147483647" step="1" required />
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="adicionar-horario" data-slot="1">
+                Adicionar horário
+              </button>
+
+              <button
+                type="button"
+                class="secondary-button tare-button"
+                data-tare-route="/tare1"
+                data-slot-label="Slot 1"
+              >
+                Fazer tara
+              </button>
+            </fieldset>
+          </div>
+
+          <div class="balance-card">
+            <div class="card-label">Slot 2</div>
+
+            <label class="slot-selection">
+              <input type="checkbox" name="configurarSlot2" value="1" class="slot-checkbox" />
+              Configurar Slot 2
+            </label>
+            <label class="slot-selection slot-deactivation" hidden>
+              <input type="checkbox" name="desativarSlot2" value="1" class="slot-deactivate" disabled />
+              Desativar Slot 2
+            </label>
+            <fieldset class="slot-fields" aria-label="Configuração do Slot 2" disabled>
+              <label for="nomeComprimido2">Nome do comprimido</label>
+              <input
+                type="text"
+                id="nomeComprimido2"
+                name="nomeComprimido2"
+                maxlength="40"
+                placeholder="Ex: Ibuprofeno"
+                required
+              />
+
+              <label for="balanca2">Quantidade de comprimidos para calibração</label>
+              <input
+                type="number"
+                id="balanca2"
+                name="balanca2"
+                min="1"
+                value="0"
+                required
+              />
+
+              <label for="slotHorario2">Horários do slot (até 6)</label>
+              <div class="horarios-lista" data-slot="2">
+                <div class="horario-linha">
+                  <div class="horario-campo">
+                    <input type="time" id="slotHorario2" name="slotHorario2" required />
+                  </div>
+                  <div class="horario-campo">
+                    <label for="slotDose2">Dose (comprimidos)</label>
+                    <input type="number" id="slotDose2" name="slotDose2" min="1" max="2147483647" step="1" required />
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="adicionar-horario" data-slot="2">
+                Adicionar horário
+              </button>
+
+              <button
+                type="button"
+                class="secondary-button tare-button"
+                data-tare-route="/tare2"
+                data-slot-label="Slot 2"
+              >
+                Fazer tara
+              </button>
+            </fieldset>
+          </div>
+
+          <div class="balance-card">
+            <div class="card-label">Slot 3</div>
+
+            <label class="slot-selection">
+              <input type="checkbox" name="configurarSlot3" value="1" class="slot-checkbox" />
+              Configurar Slot 3
+            </label>
+            <label class="slot-selection slot-deactivation" hidden>
+              <input type="checkbox" name="desativarSlot3" value="1" class="slot-deactivate" disabled />
+              Desativar Slot 3
+            </label>
+            <fieldset class="slot-fields" aria-label="Configuração do Slot 3" disabled>
+              <label for="nomeComprimido3">Nome do comprimido</label>
+              <input
+                type="text"
+                id="nomeComprimido3"
+                name="nomeComprimido3"
+                maxlength="40"
+                placeholder="Ex: Vitamina C"
+                required
+              />
+
+              <label for="balanca3">Quantidade de comprimidos para calibração</label>
+              <input
+                type="number"
+                id="balanca3"
+                name="balanca3"
+                min="1"
+                value="0"
+                required
+              />
+
+              <label for="slotHorario3">Horários do slot (até 6)</label>
+              <div class="horarios-lista" data-slot="3">
+                <div class="horario-linha">
+                  <div class="horario-campo">
+                    <input type="time" id="slotHorario3" name="slotHorario3" required />
+                  </div>
+                  <div class="horario-campo">
+                    <label for="slotDose3">Dose (comprimidos)</label>
+                    <input type="number" id="slotDose3" name="slotDose3" min="1" max="2147483647" step="1" required />
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="adicionar-horario" data-slot="3">
+                Adicionar horário
+              </button>
+
+              <button
+                type="button"
+                class="secondary-button tare-button"
+                data-tare-route="/tare3"
+                data-slot-label="Slot 3"
+              >
+                Fazer tara
+              </button>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="balance-actions">
+          <button type="submit" id="save-balance">Salvar e calibrar</button>
+        </div>
+      </form>
+    </main>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite">
+      <strong id="feedback-title"></strong>
+      <span id="feedback-message"></span>
+    </div>
+
+    <div
+      id="success-popup"
+      class="popup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-popup-title"
+      aria-describedby="success-popup-message"
+      hidden
+    >
+      <div class="popup__content">
+        <div class="popup__icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+              d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4-9.9 9.9Z"
+            />
+          </svg>
+        </div>
+        <h2 id="success-popup-title">Alterações salvas</h2>
+        <p id="success-popup-message">
+          As alterações nos slots foram salvas no dispositivo.
+        </p>
+        <button type="button" id="close-success-popup">OK</button>
+      </div>
+    </div>
+
+    <script>
+      const balanceForm = document.getElementById("balance-form");
+      const saveButton = document.getElementById("save-balance");
+      const slotInstructions = document.getElementById("slot-instructions");
+      const slotCards = Array.from(document.querySelectorAll(".balance-card"), (card) => ({
+        configurar: card.querySelector(".slot-checkbox"),
+        desativar: card.querySelector(".slot-deactivate"),
+        campos: card.querySelector(".slot-fields"),
+      }));
+      const tareButtons = document.querySelectorAll(".tare-button");
+      const feedback = document.getElementById("feedback");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackMessage = document.getElementById("feedback-message");
+      const successPopup = document.getElementById("success-popup");
+      const closeSuccessPopup = document.getElementById("close-success-popup");
+      const popupTitle = document.getElementById("success-popup-title");
+      const popupMessage = document.getElementById("success-popup-message");
+      const popupIcon = successPopup.querySelector(".popup__icon");
+      let feedbackTimer;
+      const modoButton = document.getElementById("modo-manual");
+      const modoStatus = document.getElementById("modo-status");
+      const modoPanel = document.getElementById("modo-panel");
+      let estadoModo = "desconhecido";
+      let consultandoModo = false;
+      let aguardandoFimManual = false;
+      let salvando = false;
+      let slotsAtivos = 0;
+      let desativacoesPendentes = 0;
+
+      const atualizarAcoesSlots = () => {
+        const emReposicao = estadoModo === "manual" || estadoModo === "estabilizando";
+        slotInstructions.textContent = emReposicao
+          ? "Para desativar um slot, esvazie o compartimento, marque Desativar e salve. Os horários e as doses do slot serão removidos."
+          : "Selecione os slots que você quer configurar. Pelo menos um deve estar ativo.";
+
+        slotCards.forEach(({ configurar, desativar, campos }, i) => {
+          const bit = 1 << i;
+          const podeDesativar = emReposicao && (slotsAtivos & bit) !== 0;
+          const aguardandoApi = (desativacoesPendentes & bit) !== 0;
+          desativar.closest("label").hidden = !podeDesativar;
+          desativar.disabled = salvando || !podeDesativar;
+          configurar.disabled = salvando || aguardandoApi;
+          if (!podeDesativar) desativar.checked = false;
+          if (aguardandoApi) configurar.checked = false;
+          campos.disabled = configurar.disabled || !configurar.checked;
+        });
+        if (!salvando) {
+          saveButton.textContent = slotCards.some(({ desativar }) => desativar.checked)
+            ? "Salvar alterações"
+            : "Salvar e calibrar";
+        }
+      };
+
+      slotCards.forEach(({ configurar, desativar }) => {
+        configurar.addEventListener("change", () => {
+          if (configurar.checked) desativar.checked = false;
+          atualizarAcoesSlots();
+        });
+        desativar.addEventListener("change", () => {
+          if (desativar.checked) configurar.checked = false;
+          atualizarAcoesSlots();
+        });
+      });
+      atualizarAcoesSlots();
+
+      const consultarModo = async () => {
+        if (consultandoModo) return false;
+        consultandoModo = true;
+        try {
+          const response = await fetch("/estadoModo", { cache: "no-store" });
+          if (!response.ok) throw new Error("Não foi possível consultar o modo.");
+          const [estado, ...motivo] = (await response.text()).split("\n");
+          estadoModo = estado.trim();
+          slotsAtivos = Number(response.headers.get("X-Slots-Ativos"));
+          desativacoesPendentes = Number(response.headers.get("X-Desativacoes-Pendentes"));
+          atualizarAcoesSlots();
+          modoPanel.classList.toggle("is-manual", estadoModo !== "normal");
+          modoButton.disabled = salvando || estadoModo !== "normal";
+          modoButton.textContent = estadoModo === "normal"
+            ? "Ativar modo de devolução/retirada"
+            : "Modo de devolução/retirada ativo";
+          modoStatus.textContent = motivo.join("\n") || "Funcionamento normal. Ative o modo manual antes de corrigir uma retirada.";
+          if (aguardandoFimManual && estadoModo === "normal") {
+            aguardandoFimManual = false;
+            showFeedback("success", "Modo manual concluído", "Alterações salvas. Funcionamento normal retomado.");
+            showSuccessPopup();
+          }
+          return true;
+        } catch (error) {
+          modoButton.disabled = true;
+          modoStatus.textContent = "Sem comunicação para consultar o modo. Tentando novamente...";
+          return false;
+        } finally {
+          consultandoModo = false;
+        }
+      };
+
+      modoButton.addEventListener("click", async () => {
+        modoButton.disabled = true;
+        try {
+          const response = await fetch("/modoManual", { method: "POST" });
+          if (!response.ok) throw new Error(await response.text());
+          aguardandoFimManual = false;
+          await consultarModo();
+        } catch (error) {
+          showFeedback("error", "Erro ao ativar modo manual", error.message || "Confira a conexão com o dispositivo.");
+          await consultarModo();
+        }
+      });
+
+      const MAX_HORARIOS = 6;
+      document.querySelectorAll(".adicionar-horario").forEach((button) => {
+        const slot = button.dataset.slot;
+        const lista = document.querySelector(`.horarios-lista[data-slot="${slot}"]`);
+
+        button.addEventListener("click", () => {
+          if (lista.querySelectorAll('input[type="time"]').length >= MAX_HORARIOS) return;
+
+          const linha = document.createElement("div");
+          linha.className = "horario-linha";
+
+          const input = document.createElement("input");
+          input.type = "time";
+          input.name = `slotHorario${slot}`;
+          input.required = true;
+          input.setAttribute("aria-label", `Horário adicional do Slot ${slot}`);
+
+          const campoHorario = document.createElement("label");
+          campoHorario.className = "horario-campo";
+          campoHorario.append("Horário", input);
+
+          const dose = document.createElement("input");
+          dose.type = "number";
+          dose.name = `slotDose${slot}`;
+          dose.min = "1";
+          dose.max = "2147483647";
+          dose.step = "1";
+          dose.required = true;
+
+          const campoDose = document.createElement("label");
+          campoDose.className = "horario-campo";
+          campoDose.append("Dose (comprimidos)", dose);
+
+          const remover = document.createElement("button");
+          remover.type = "button";
+          remover.textContent = "Remover";
+          remover.setAttribute("aria-label", `Remover horário do Slot ${slot}`);
+          remover.addEventListener("click", () => {
+            linha.remove();
+            button.disabled = false;
+            button.focus();
+          });
+
+          linha.append(campoHorario, campoDose, remover);
+          lista.append(linha);
+          button.disabled = lista.querySelectorAll('input[type="time"]').length >= MAX_HORARIOS;
+          input.focus();
+        });
+      });
+
+      const showFeedback = (type, title, message) => {
+        clearTimeout(feedbackTimer);
+        feedback.className = `feedback is-visible ${type}`;
+        feedbackTitle.textContent = title;
+        feedbackMessage.textContent = message;
+
+        feedbackTimer = setTimeout(() => {
+          feedback.classList.remove("is-visible");
+        }, 5000);
+      };
+
+      const showPopup = (title, message, isError = false) => {
+        popupTitle.textContent = title;
+        popupMessage.textContent = message;
+        popupIcon.style.backgroundColor = isError ? "#fdecec" : "#e9f8ef";
+        popupIcon.style.color = isError ? "#d93939" : "#1a9f58";
+
+        successPopup.hidden = false;
+        document.body.classList.add("has-popup");
+        closeSuccessPopup.focus();
+      };
+
+      const hideSuccessPopup = () => {
+        successPopup.hidden = true;
+        document.body.classList.remove("has-popup");
+        saveButton.focus();
+      };
+
+      const showSuccessPopup = () => {
+        showPopup(
+          "Alterações salvas",
+          "As alterações nos slots foram salvas no dispositivo.",
+          false,
+        );
+      };
+
+      const showTarePopup = (slotLabel, response, statusText) => {
+        if (response.ok) {
+          showPopup(
+            `Tara concluída - ${slotLabel}`,
+            "Balança zerada com sucesso.",
+            false,
+          );
+          showFeedback(
+            "success",
+            `Tara concluída - ${slotLabel}`,
+            "A balança foi zerada com sucesso.",
+          );
+          return;
+        }
+
+        const httpCode = response.status || "desconhecido";
+        const errorMessage = statusText || "Erro ao zerar a balança.";
+        showPopup(
+          `Erro na tara - ${slotLabel}`,
+          `Falha ao zerar a balança. Código HTTP: ${httpCode}. ${errorMessage}`,
+          true,
+        );
+        showFeedback(
+          "error",
+          `Erro na tara - ${slotLabel}`,
+          `Falha ao zerar a balança. Código HTTP: ${httpCode}.`,
+        );
+      };
+
+      // Converte o FormData em x-www-form-urlencoded, que e o formato que o
+      // WebServer do ESP32 le de forma confiavel com server.arg().
+      const formParaUrlEncoded = (form) => {
+        const dados = new FormData(form);
+        for (let slot = 1; slot <= 3; slot++) {
+          if (!dados.has(`configurarSlot${slot}`)) continue;
+          const campo = `slotHorario${slot}`;
+          dados.set(campo, dados.getAll(campo).join(","));
+          const campoDose = `slotDose${slot}`;
+          dados.set(campoDose, dados.getAll(campoDose).join(","));
+        }
+        return new URLSearchParams(dados).toString();
+      };
+
+      const enviarPost = (url, corpo) =>
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: corpo,
+        });
+
+      balanceForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (salvando) return;
+        const temCalibracao = slotCards.some(({ configurar }) => configurar.checked);
+        const temDesativacao = slotCards.some(({ desativar }) => desativar.checked);
+        if (!temCalibracao && !temDesativacao) {
+          showFeedback("error", "Selecione um slot", "Marque o slot que você quer configurar ou desativar.");
+          slotCards.find(({ configurar }) => !configurar.disabled)?.configurar.focus();
+          return;
+        }
+
+        const corpo = formParaUrlEncoded(balanceForm);
+        salvando = true;
+        atualizarAcoesSlots();
+        modoButton.disabled = true;
+        aguardandoFimManual = false;
+        saveButton.disabled = true;
+        saveButton.textContent = "Salvando...";
+
+        try {
+          // 1) Prepara a configuracao dos slots selecionados
+          const respHorarios = await enviarPost("/saveHorarios", corpo);
+          if (!respHorarios.ok) {
+            const texto = await respHorarios.text();
+            showFeedback(
+              "error",
+              "Erro na configuração",
+              texto || "Não foi possível preparar as alterações nos slots.",
+            );
+            return;
+          }
+
+          // 2) Calibra e confirma a configuracao
+          saveButton.textContent = temCalibracao ? "Calibrando..." : "Desativando...";
+          const respBalance = await enviarPost("/balance", corpo);
+          const textoBalance = await respBalance.text();
+
+          if (respBalance.ok) {
+            const modoConsultado = await consultarModo();
+            if (modoConsultado && estadoModo === "normal") {
+              showFeedback("success", "Alterações salvas", "As alterações foram salvas no dispositivo.");
+              showSuccessPopup();
+            } else {
+              aguardandoFimManual = true;
+              showFeedback("info", "Verificando as balanças", "Acompanhe a mensagem do modo de reposição.");
+            }
+          } else {
+            // O ESP32 devolve o motivo de cada slot no corpo da resposta
+            showPopup(
+              "Erro ao salvar os slots",
+              textoBalance || "Não foi possível salvar as alterações.",
+              true,
+            );
+            showFeedback(
+              "error",
+              "Erro ao salvar os slots",
+              "Veja os detalhes no popup.",
+            );
+          }
+        } catch (error) {
+          console.log(error);
+          showFeedback(
+            "error",
+            "Erro",
+            "Falha na comunicação com o dispositivo.",
+          );
+        } finally {
+          salvando = false;
+          atualizarAcoesSlots();
+          saveButton.disabled = false;
+          await consultarModo();
+        }
+      });
+
+      // Cada botao de tara (um por slot) chama a rota especifica dele
+      // (/tare1, /tare2, /tare3), lida em data-tare-route.
+      tareButtons.forEach((button) => {
+        button.addEventListener("click", async () => {
+          if (salvando) return;
+          const route = button.dataset.tareRoute;
+          const slotLabel = button.dataset.slotLabel || "Balança";
+          const originalText = button.textContent;
+
+          button.disabled = true;
+          button.textContent = "Tarando...";
+
+          try {
+            const response = await fetch(route, {
+              method: "POST",
+            });
+
+            const responseText = await response.text();
+            showTarePopup(slotLabel, response, responseText);
+          } catch (error) {
+            console.error(error);
+            showPopup(
+              "Erro de comunicação",
+              `Não foi possível contactar o dispositivo para tarar o ${slotLabel}.`,
+              true,
+            );
+            showFeedback(
+              "error",
+              "Erro de comunicação",
+              `Não foi possível contactar o dispositivo para tarar o ${slotLabel}.`,
+            );
+          } finally {
+            button.disabled = false;
+            button.textContent = originalText;
+          }
+        });
+      });
+
+      closeSuccessPopup.addEventListener("click", hideSuccessPopup);
+
+      successPopup.addEventListener("click", (event) => {
+        if (event.target === successPopup) {
+          hideSuccessPopup();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !successPopup.hidden) {
+          hideSuccessPopup();
+        }
+      });
+
+      consultarModo();
+      setInterval(consultarModo, 1500);
+    </script>
+  </body>
+</html>
