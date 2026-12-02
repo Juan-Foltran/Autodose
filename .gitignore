@@ -1,0 +1,8 @@
+# Mantém no repositório apenas o README e o firmware principal.
+/*
+!/.gitignore
+!/README.md
+!/src/
+
+/src/*
+!/src/main.cpp
