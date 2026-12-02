@@ -71,4 +71,4 @@ O repositório contém `src/main.cpp` e este README. Para compilar com PlatformI
 
 ---
 
-Desenvolvido por [Juan Foltran](https://github.com/Juan-Foltran).
+Desenvolvido para o TCC (Trabalho de Conclusão de Curso).
