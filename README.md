@@ -1,6 +1,6 @@
 # 💊 AutoDose
 
-> Projeto de **Trabalho de Conclusão de Curso (TCC)** para automatizar o controle e a conferência de doses de medicamentos com ESP32.
+Projeto de **Trabalho de Conclusão de Curso (TCC)** para automatizar o controle e a conferência de doses de medicamentos com ESP32.
 
 ![ESP32](https://img.shields.io/badge/ESP32-Microcontrolador-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
 ![Arduino](https://img.shields.io/badge/Framework-Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white)
@@ -9,81 +9,79 @@
 ## 📚 Sumário
 
 - [Sobre o projeto](#-sobre-o-projeto)
-- [Dependências](#-dependências)
-- [Executar com PlatformIO](#-como-executar-com-platformio)
-- [Executar com Arduino IDE](#-como-executar-com-arduino-ide)
-- [Configuração e credenciais](#-configuração-e-credenciais)
-- [Arquivos necessários](#-arquivos-necessários)
+- [Tecnologias e dependências](#-tecnologias-e-dependências)
+- [Como executar](#-como-executar)
+- [Conectar à rede Wi-Fi](#-conectar-à-rede-wi-fi)
+- [Configurar os slots](#-configurar-os-slots)
+- [Relógio e integrações](#-relógio-e-integrações)
 - [Referências](#-referências)
 
 ## 📌 Sobre o projeto
 
-O firmware lê três balanças com células de carga HX711, acompanha horários e quantidades programadas e usa LEDs e buzzer para indicar lembretes e situações que exigem atenção. O ESP32 oferece uma interface web para configurar o dispositivo, e o RTC mantém o controle de horário. Há também integrações opcionais com Telegram e uma API.
+O firmware lê três balanças com células de carga HX711, acompanha horários e quantidades programadas e usa LEDs e buzzer para indicar lembretes e situações que exigem atenção. O ESP32 oferece páginas web para conectar o equipamento à rede e configurar os slots. O relógio RTC é ajustado pela hora da internet quando a conexão Wi-Fi está disponível.
 
-O projeto usa o framework Arduino para ESP32 e pode ser compilado pelo **PlatformIO** ou pela **Arduino IDE**. Em qualquer uma das opções, instale as dependências antes de compilar.
+O projeto usa o framework Arduino para ESP32 e é compilado com PlatformIO. O site de monitoramento do AutoDose está em um repositório separado: [Site-AutoDose](https://github.com/Juan-Foltran/Site-AutoDose).
 
-O site de monitoramento do AutoDose está em um repositório separado: [Site-AutoDose](https://github.com/Juan-Foltran/Site-AutoDose).
+## 🛠️ Tecnologias e dependências
 
-## 🛠️ Dependências
+- **ESP32 Arduino** — Wi-Fi, servidor web, LittleFS, Preferences, HTTPS e FreeRTOS.
+- **HX711** (`bogde/HX711@^0.7.5`) — leitura das células de carga.
+- **RTClib** (`adafruit/RTClib@^2.1.4`) — comunicação com o módulo RTC.
+- **Adafruit BusIO** — dependência da RTClib, instalada automaticamente pelo PlatformIO.
 
-### Bibliotecas externas
+As dependências do firmware estão declaradas em `platformio.ini`.
 
-- **HX711**, de bogde — usada para ler as células de carga. No PlatformIO, a configuração solicita a versão `^0.7.5`.
-- **RTClib**, da Adafruit — usada com o relógio de tempo real (RTC). No PlatformIO, a configuração solicita a versão `^2.1.4`.
-- **Adafruit BusIO**, da Adafruit — dependência da RTClib. O PlatformIO a instala automaticamente como dependência da biblioteca; na Arduino IDE, instale-a pelo Library Manager caso seja solicitada.
-
-### Suporte à placa ESP32
-
-Instale também o pacote **esp32 da Espressif Systems**. Ele fornece o framework Arduino e as bibliotecas usadas pelo código, incluindo Wi-Fi, servidor web, LittleFS, Preferences, Wire, HTTPS, FreeRTOS e cJSON. Essas bibliotecas do framework não precisam ser instaladas separadamente pelo Library Manager.
-
-As bibliotecas padrão de C/C++, como `deque`, também não precisam de instalação manual.
-
-## 🚀 Como executar com PlatformIO
+## 🚀 Como executar
 
 1. Instale o Visual Studio Code e a extensão **PlatformIO IDE**.
-2. Abra a pasta do projeto no VS Code. O firmware deve estar em `src/main.cpp`.
-3. Este repositório contém o firmware e o README; ele não inclui `platformio.ini`. Crie esse arquivo na pasta raiz com a configuração abaixo:
+2. Abra a pasta deste repositório no VS Code e conecte o ESP32 por USB.
+3. Antes do primeiro upload, altere a senha do ponto de acesso de configuração em `src/main.cpp`, na constante `passwordAutoDose`. Use uma senha WPA com pelo menos 8 caracteres.
+4. No PlatformIO, execute **Build** e depois **Upload** para compilar e gravar o firmware.
+5. Execute **Build Filesystem Image** e **Upload Filesystem Image** para gravar os arquivos de `data/` no LittleFS. Repita o upload da imagem do sistema de arquivos sempre que alterar as páginas ou o CSS.
+6. Abra o monitor serial a `115200` baud para acompanhar a conexão e consultar o IP recebido pelo ESP32 na rede local.
 
-   ```ini
-   [env:esp32doit-devkit-v1]
-   platform = espressif32
-   board = esp32doit-devkit-v1
-   framework = arduino
-   monitor_speed = 115200
-   board_build.filesystem = littlefs
-   lib_deps =
-       bogde/HX711@^0.7.5
-       adafruit/RTClib@^2.1.4
-   ```
+## 📶 Conectar à rede Wi-Fi
 
-4. Conecte a placa ESP32 por USB. Ao compilar o projeto, o PlatformIO baixa automaticamente o suporte à plataforma, o framework e as bibliotecas declaradas em `lib_deps`.
-5. Selecione **PlatformIO: Build** para compilar e **PlatformIO: Upload** para gravar o firmware.
-6. Para usar a interface web, coloque os arquivos `setup.html`, `balance.html` e `style.css` em uma pasta `data` na raiz do projeto. Em seguida, execute **PlatformIO: Build Filesystem Image** e **PlatformIO: Upload Filesystem Image**. A imagem LittleFS é separada do firmware e precisa ser enviada novamente quando os arquivos web forem alterados.
+Quando não há uma rede salva ou o ESP32 não consegue conectar, ele inicia um ponto de acesso de configuração chamado **AutoDose**.
 
-## 🧰 Como executar com Arduino IDE
+1. No celular ou computador, conecte-se à rede Wi-Fi **AutoDose**. Use a senha definida em `passwordAutoDose` antes de gravar o firmware.
+2. Abra `http://192.168.4.1` no navegador para carregar a página de configuração.
+3. Informe o nome e a senha da rede Wi-Fi à qual o ESP32 deve se conectar. Preencha também o **Telegram Chat ID**, obrigatório no formulário, e selecione **Conectar**.
+4. Aguarde a confirmação de conexão. A página informa o IP local do ESP32; o mesmo endereço também aparece no monitor serial. Depois que o ponto de acesso AutoDose for desligado, conecte o celular ou computador à mesma rede Wi-Fi do ESP32 e abra `http://<IP-do-ESP32>` para acessar a página de slots.
 
-1. Instale a Arduino IDE e adicione o suporte da Espressif ao ESP32:
-   - Abra **Arquivo > Preferências** e adicione `https://espressif.github.io/arduino-esp32/package_esp32_index.json` em **URLs adicionais para Gerenciadores de Placas**.
-   - Abra o **Gerenciador de Placas**, procure por `esp32`, instale **esp32 by Espressif Systems** e reinicie a IDE.
-2. No **Gerenciador de Bibliotecas**, instale **HX711** (bogde) e **RTClib** (Adafruit). Instale também **Adafruit BusIO** (Adafruit) se a IDE não a instalar como dependência automaticamente. Aguarde a instalação de todas antes de compilar.
-3. A Arduino IDE exige um sketch principal `.ino`, mas também compila arquivos `.cpp` que estejam na pasta do sketch. Crie uma pasta `AutoDose`, coloque nela o arquivo `main.cpp` copiado de `src/main.cpp` e crie um arquivo `AutoDose.ino` vazio (o nome deve corresponder ao da pasta). Mantenha o firmware em `main.cpp`.
-4. Em **Ferramentas > Placa**, selecione a placa ESP32 correspondente ao seu módulo (para a configuração usada no PlatformIO, **DOIT ESP32 DEVKIT V1**). Selecione também a porta serial correta.
-5. Use **Verificar** para compilar e **Carregar** para gravar o firmware.
-6. A interface web também depende dos arquivos LittleFS `setup.html`, `balance.html` e `style.css`. O botão **Carregar** grava apenas o firmware; envie os arquivos da pasta `data` separadamente usando uma ferramenta de upload LittleFS compatível com o pacote ESP32 instalado. Sem esses arquivos no LittleFS, as páginas web não estarão disponíveis.
+Se a conexão falhar, a página mostra o erro e o ponto de acesso de configuração permanece disponível para tentar novamente. Confira o nome da rede, a senha e a intensidade do sinal. A rede e o Chat ID ficam salvos no LittleFS e são recuperados após reiniciar o equipamento.
 
-## 🔐 Configuração e credenciais
+![Página de configuração da rede Wi-Fi](docs/images/configuracao.png)
 
-Antes de usar integrações externas, configure a rede e os serviços conforme sua instalação. Substitua `ALTERE_ESSA_SENHA`, `SEU_TOKEN_TELEGRAM` e `https://sua-api.example.com` pelos valores apropriados. Não publique senhas, tokens ou outros dados de acesso.
+*Página inicial para cadastrar a rede Wi-Fi e o Telegram Chat ID.*
 
-## 📁 Arquivos necessários
+## ⚖️ Configurar os slots
 
-O repositório contém `src/main.cpp` e este README. Para compilar com PlatformIO, crie o `platformio.ini` indicado acima. Para disponibilizar a interface web, também são necessários os arquivos `setup.html`, `balance.html` e `style.css` na pasta `data` e o envio deles ao LittleFS do ESP32.
+Na página **Controle dos Slots**, configure cada compartimento que será usado:
+
+1. Marque **Configurar Slot** para habilitar os campos do compartimento.
+2. Informe o nome do medicamento e a quantidade de comprimidos colocada no slot para a calibração da balança.
+3. Defina pelo menos um horário e a dose correspondente. É possível cadastrar até seis horários por slot.
+4. Com o compartimento vazio, use **Fazer tara** para zerar a leitura daquela balança.
+5. Coloque a quantidade informada no slot e selecione **Salvar e calibrar**. Aguarde a confirmação para concluir.
+
+Ao menos um slot precisa permanecer ativo. Na página, o status também indica o modo de funcionamento. Em modo de devolução/retirada, slots ativos podem ser desativados pela própria tela; esvazie o compartimento antes de confirmar a desativação.
+
+![Página de configuração dos slots e balanças](docs/images/balancas.png)
+
+*Prévia com os três slots selecionados para mostrar os campos de medicamento, horário, dose e calibração.*
+
+## 🕒 Relógio e integrações
+
+- **RTC e horário:** ao conectar à rede Wi-Fi, o firmware consulta o servidor NTP `pool.ntp.org` usando UTC−3 e ajusta o RTC se o módulo estiver disponível. Mantenha o ESP32 conectado à internet para a sincronização.
+- **Telegram:** o formulário inicial exige o Chat ID. O firmware também contém a constante `BOT_TOKEN` em `src/main.cpp`; configure-a com o token do bot para habilitar o envio de mensagens. Não compartilhe nem publique esse token.
+- **API:** o endereço da API é definido pela constante `AUTODOSE_API_URL` em `src/main.cpp`. Configure o endereço correto para a instalação que utilizará essa integração.
 
 ## 🔗 Referências
 
-- [Instalação do Arduino-ESP32 pela Arduino IDE](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
-- [Instalação de bibliotecas na Arduino IDE](https://support.arduino.cc/hc/en-us/articles/5145457742236-Install-libraries-in-the-Arduino-IDE)
-- [Gerenciamento de dependências no PlatformIO](https://docs.platformio.org/en/stable/librarymanager/dependencies.html)
+- [Documentação do PlatformIO](https://docs.platformio.org/)
+- [Instalação do Arduino-ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
+- [Bibliotecas do PlatformIO](https://docs.platformio.org/en/stable/librarymanager/dependencies.html)
 
 ---
 

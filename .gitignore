@@ -4,6 +4,7 @@
 !/README.md
 !/src/
 !/data/
+!/docs/
 
 /src/*
 !/src/main.cpp
