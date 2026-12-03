@@ -35,7 +35,7 @@ As dependências do firmware estão declaradas em `platformio.ini`.
 
 1. Instale o Visual Studio Code e a extensão **PlatformIO IDE**.
 2. Abra a pasta deste repositório no VS Code e conecte o ESP32 por USB.
-3. Antes do primeiro upload, altere a senha do ponto de acesso de configuração em `src/main.cpp`, na constante `passwordAutoDose`. Use uma senha WPA com pelo menos 8 caracteres.
+3. Antes do primeiro upload, configure em `src/main.cpp` o ponto de acesso de configuração: o nome fica em `ssidAutoDose` (padrão `AutoDose`) e a senha em `passwordAutoDose`. Troque `ALTERE_ESSA_SENHA` por uma senha própria com **no mínimo 8 caracteres**. Não é uma senha de 1 a 8 caracteres: oito é o mínimo.
 4. No PlatformIO, execute **Build** e depois **Upload** para compilar e gravar o firmware.
 5. Execute **Build Filesystem Image** e **Upload Filesystem Image** para gravar os arquivos de `data/` no LittleFS. Repita o upload da imagem do sistema de arquivos sempre que alterar as páginas ou o CSS.
 6. Abra o monitor serial a `115200` baud para acompanhar a conexão e consultar o IP recebido pelo ESP32 na rede local.
@@ -44,9 +44,9 @@ As dependências do firmware estão declaradas em `platformio.ini`.
 
 Quando não há uma rede salva ou o ESP32 não consegue conectar, ele inicia um ponto de acesso de configuração chamado **AutoDose**.
 
-1. No celular ou computador, conecte-se à rede Wi-Fi **AutoDose**. Use a senha definida em `passwordAutoDose` antes de gravar o firmware.
+1. No celular ou computador, conecte-se à rede temporária **AutoDose** (ou ao nome que você definiu em `ssidAutoDose`). Use a senha definida em `passwordAutoDose` antes de gravar o firmware. Essa senha é diferente da senha da sua rede Wi-Fi local.
 2. Abra `http://192.168.4.1` no navegador para carregar a página de configuração.
-3. Informe o nome e a senha da rede Wi-Fi à qual o ESP32 deve se conectar. Preencha também o **Telegram Chat ID**, obrigatório no formulário, e selecione **Conectar**.
+3. Informe o **nome da sua rede Wi-Fi (SSID)** e a **senha dessa mesma rede** nos campos do formulário. Os dois dados são necessários para o ESP32 entrar na rede local; não use aqui a senha do ponto de acesso AutoDose. Preencha também o **Telegram Chat ID**, obrigatório no formulário, e selecione **Conectar**.
 4. Aguarde a confirmação de conexão. A página informa o IP local do ESP32; o mesmo endereço também aparece no monitor serial. Depois que o ponto de acesso AutoDose for desligado, conecte o celular ou computador à mesma rede Wi-Fi do ESP32 e abra `http://<IP-do-ESP32>` para acessar a página de slots.
 
 Se a conexão falhar, a página mostra o erro e o ponto de acesso de configuração permanece disponível para tentar novamente. Confira o nome da rede, a senha e a intensidade do sinal. A rede e o Chat ID ficam salvos no LittleFS e são recuperados após reiniciar o equipamento.
@@ -74,8 +74,22 @@ Ao menos um slot precisa permanecer ativo. Na página, o status também indica o
 ## 🕒 Relógio e integrações
 
 - **RTC e horário:** ao conectar à rede Wi-Fi, o firmware consulta o servidor NTP `pool.ntp.org` usando UTC−3 e ajusta o RTC se o módulo estiver disponível. Mantenha o ESP32 conectado à internet para a sincronização.
-- **Telegram:** o formulário inicial exige o Chat ID. O firmware também contém a constante `BOT_TOKEN` em `src/main.cpp`; configure-a com o token do bot para habilitar o envio de mensagens. Não compartilhe nem publique esse token.
-- **API:** o endereço da API é definido pela constante `AUTODOSE_API_URL` em `src/main.cpp`. Configure o endereço correto para a instalação que utilizará essa integração.
+- **Telegram:** `BOT_TOKEN` em `src/main.cpp` deve receber o token do bot para habilitar o envio de mensagens. O **Telegram Chat ID** é preenchido no formulário inicial. Não publique o token nem o inclua em commits públicos.
+- **API:** `AUTODOSE_API_URL` em `src/main.cpp` contém um endereço de exemplo; substitua pela URL base da API usada pela instalação. A URL não é uma senha. `TELEGRAM_API_URL` já aponta para a API oficial do Telegram e normalmente não precisa ser alterada.
+
+### Valores que precisam ser configurados
+
+| Valor | Onde configurar | O que informar |
+| :--- | :--- | :--- |
+| Nome do ponto de acesso AutoDose | `ssidAutoDose` em `src/main.cpp` | `AutoDose` por padrão; pode ser personalizado. Não é um segredo. |
+| Senha do ponto de acesso AutoDose | `passwordAutoDose` em `src/main.cpp` | Troque `ALTERE_ESSA_SENHA` por uma senha própria com pelo menos 8 caracteres. |
+| Nome (SSID) da rede local | Campo **Nome da rede** na página de configuração | O nome exato da rede Wi-Fi à qual o ESP32 deve se conectar. |
+| Senha da rede local | Campo **Senha** na página de configuração | A senha dessa rede Wi-Fi. É diferente da senha do ponto de acesso AutoDose. |
+| Telegram Bot Token | `BOT_TOKEN` em `src/main.cpp` | Token do bot; necessário para os envios pelo Telegram. Trate como segredo. |
+| Telegram Chat ID | Campo **Telegram Chat ID** na página de configuração | Identificador do chat de destino; o formulário exige esse campo. |
+| URL da API | `AUTODOSE_API_URL` em `src/main.cpp` | URL base real da API, caso essa integração seja usada; não é uma senha. |
+
+Não altere `TELEGRAM_API_URL` para apontar à sua API: ela é o endereço fixo da API oficial do Telegram.
 
 ## 🔗 Referências
 
